@@ -1,0 +1,7 @@
+<resources>
+  <color name="launch">#faf9f2</color>
+  <style name="GoalsTheme" parent="@android:style/Theme.Material.Light.NoActionBar">
+    <item name="android:windowBackground">@color/launch</item>
+    <item name="android:windowSplashScreenBackground">@color/launch</item>
+  </style>
+</resources>

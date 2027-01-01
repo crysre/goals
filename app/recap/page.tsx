@@ -7,8 +7,7 @@ import { motion, useReducedMotion } from "motion/react";
 import { months, readYear } from "./data";
 import "./folders.css";
 
-const palette = ["#ed9da9","#79b6a0","#f2ac68","#efce69","#c9a4e7","#80c6ed",
-  "#f59782","#98c57d","#94a7e8","#e5aa79","#d59cc6","#81c5c6"];
+const palette = "jan feb mar apr may jun jul aug sep oct nov dec".split(" ");
 const spring = { type: "spring", duration: .35, bounce: .16 } as const;
 type Preview = {count: number; urls: string[]};
 
@@ -56,7 +55,7 @@ export default function Recap() {
         const open = opening === i && !reduce;
         const folder = folders[i];
         return <Link key={name} href={href} className="month"
-          style={{"--tint":palette[i]} as CSSProperties}
+          style={{"--tint":"var(--"+palette[i]+")"} as CSSProperties}
           onNavigate={event => {
             if (reduce) return;
             event.preventDefault();
@@ -71,13 +70,13 @@ export default function Recap() {
             <svg className="back" viewBox="0 0 160 120">
               <defs>
                 <linearGradient id={"shade"+i} x2="0" y2="1">
-                  <stop stopColor="white" stopOpacity=".35"/>
-                  <stop offset=".38" stopColor="white" stopOpacity="0"/>
-                  <stop offset="1" stopColor="black" stopOpacity=".12"/>
+                  <stop stopColor="var(--tab-light)" stopOpacity=".35"/>
+                  <stop offset=".38" stopColor="var(--tab-light)" stopOpacity="0"/>
+                  <stop offset="1" stopColor="var(--tab-dark)" stopOpacity=".12"/>
                 </linearGradient>
               </defs>
               <path id={"tab"+i} fill="var(--tint)" d="M1 18Q1 1 18 1H55C68 1 68 14 81 14H142Q159 14 159 31V100Q159 118 141 118H19Q1 118 1 100Z"/>
-              <use href={"#tab"+i} fill={"url(#shade"+i+")"} stroke="#ffffff85"/>
+              <use href={"#tab"+i} fill={"url(#shade"+i+")"} stroke="var(--tab-edge)"/>
             </svg>
             {folder?.urls.map((url,j) => {
               const side = [0,-1,1][j];

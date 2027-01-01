@@ -34,7 +34,7 @@ function Card({goal, update}: {goal: Goal; update: (goal: Goal) => void}) {
     else animate(x, 0, {type:"spring", stiffness:460, damping:34});
   }
   return <motion.li layout={!reduced} transition={{duration:0.2}} className="goal">
-    {!done && <div aria-hidden className="absolute inset-y-0 left-6 flex items-center text-white"><Check/></div>}
+    {!done && <div aria-hidden className="absolute inset-y-0 left-6 flex items-center text-[color:var(--on-primary)]"><Check/></div>}
     <motion.div className="goal-body" style={{x, touchAction: done ? "auto" : "pan-y pinch-zoom"}}
       onPointerDown={e => {
         if (done || !e.isPrimary || e.button !== 0 || (e.target as Element).closest("button")) return;
@@ -52,13 +52,13 @@ function Card({goal, update}: {goal: Goal; update: (goal: Goal) => void}) {
         reset();
       }}
       onLostPointerCapture={() => { if (start.current !== null) reset(); }}>
-      {done ? <span className="mx-2 grid size-7 shrink-0 place-items-center rounded-full bg-[#52775e] text-white"><Check/></span> :
+      {done ? <span className="mx-2 grid size-7 shrink-0 place-items-center rounded-full bg-[var(--badge)] text-[color:var(--on-primary)]"><Check/></span> :
         <button className="check" aria-label={"Complete " + goal.title} onClick={complete}><span/></button>}
       <div className="min-w-0 flex-1 [overflow-wrap:anywhere]">
         <h3 className="text-[18px] font-semibold leading-snug tracking-tight">{goal.title}</h3>
-        {goal.note && <p className="mt-1 whitespace-pre-wrap text-[15px] leading-5 text-[#526057]">{goal.note}</p>}
+        {goal.note && <p className="mt-1 whitespace-pre-wrap text-[15px] leading-5 text-[color:var(--muted)]">{goal.note}</p>}
       </div>
-      {undo && <button className="min-h-11 px-2 font-semibold text-[#34593f] hover:underline" onClick={() => update({...goal,completed:null})}>Undo</button>}
+      {undo && <button className="min-h-11 px-2 font-semibold text-[color:var(--undo)] hover:underline" onClick={() => update({...goal,completed:null})}>Undo</button>}
     </motion.div>
   </motion.li>;
 }
@@ -92,7 +92,7 @@ export default function Goals() {
     {error && <p role="alert">{error}</p>}
     {pending?.length === 0 && <div className={done?.length ? "my-8" : "mt-[24dvh]"}>
       <h2 className="text-xl font-semibold tracking-tight">{done?.length ? "All caught up" : "What’s your first goal?"}</h2>
-      <p className="mt-2 text-[#526057]">Tap + to add a goal.</p>
+      <p className="mt-2 text-[color:var(--muted)]">Tap + to add a goal.</p>
     </div>}
     <ul className="grid gap-4">{pending?.map(card)}</ul>
     {!!done?.length && <section className="mt-9">

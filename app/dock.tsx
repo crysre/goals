@@ -65,17 +65,17 @@ export default function Dock() {
       <header className="flex items-center justify-between px-6 py-4">
         <h2 id="goal-heading" className="text-2xl font-semibold tracking-tight">New goal</h2>
         <button aria-label="Close" onClick={() => sheet.current?.close()}
-          className="grid place-items-center size-11 rounded-full bg-white/80 hover:bg-white"><svg aria-hidden width="20" height="20" viewBox="0 0 20 20"><path d="M5 5l10 10M15 5 5 15" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"/></svg></button>
+          className="grid place-items-center size-11 rounded-full bg-[var(--secondary)] hover:bg-[var(--hover)]"><svg aria-hidden width="20" height="20" viewBox="0 0 20 20"><path d="M5 5l10 10M15 5 5 15" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"/></svg></button>
       </header>
       <form onSubmit={save} className="grid gap-4 px-6 pb-6">
         <label className="grid gap-1 text-sm font-medium">Title
-          <input name="title" required placeholder="What do you want to achieve?" className="min-w-0 rounded-2xl bg-white/85 p-3 text-base font-normal"/>
+          <input name="title" required placeholder="What do you want to achieve?" className="min-w-0 rounded-2xl bg-[var(--input)] p-3 text-base font-normal"/>
         </label>
         <label className="grid gap-1 text-sm font-medium">Note (optional)
-          <textarea name="note" rows={2} placeholder="Add a note" className="min-w-0 resize-none rounded-2xl bg-white/85 p-3 text-base font-normal"/>
+          <textarea name="note" rows={2} placeholder="Add a note" className="min-w-0 resize-none rounded-2xl bg-[var(--input)] p-3 text-base font-normal"/>
         </label>
-        {error && <p role="alert" className="text-sm text-red-900">{error}</p>}
-        <button disabled={saving} className="h-12 rounded-full bg-[#385940] font-semibold text-white hover:bg-[#294631] disabled:opacity-60 disabled:cursor-not-allowed">Save goal</button>
+        {error && <p role="alert" className="text-sm text-[color:var(--danger)]">{error}</p>}
+        <button disabled={saving} className="h-12 rounded-full bg-[var(--primary)] font-semibold text-[color:var(--on-primary)] hover:bg-[var(--primary-hover)] disabled:opacity-60 disabled:cursor-not-allowed">Save goal</button>
       </form>
     </dialog>
   </>;

@@ -50,15 +50,15 @@ export default function Updates() {
       </h2>
       {available && <>
         <div className="max-h-[34dvh] overflow-auto whitespace-pre-wrap text-[15px] [overflow-wrap:anywhere]">{notes.join("\n").replace(/^#+ +/gm,"").replaceAll("**","")}</div>
-        <p className="text-sm text-[#405948]">Android may ask you to allow installs from Goals. Review the update in the system installer.</p>
-        <button className="h-12 rounded-full bg-[#385940] font-semibold text-white" onClick={()=>window.GoalsUpdater?.update()}>Update now</button>
+        <p className="text-sm text-[color:var(--hint)]">Android may ask you to allow installs from Goals. Review the update in the system installer.</p>
+        <button className="h-12 rounded-full bg-[var(--primary)] font-semibold text-[color:var(--on-primary)]" onClick={()=>window.GoalsUpdater?.update()}>Update now</button>
       </>}
       {status==="current" && <p>Goals v{detail} is the latest release.</p>}
       {status==="error" && <p role="alert">{detail}</p>}
       {busy ? <div role="status">
-        <progress aria-label="Download progress" className="w-full accent-[#385940]" value={Number(detail)} max="100"/>
+        <progress aria-label="Download progress" className="w-full accent-[var(--progress)]" value={Number(detail)} max="100"/>
         <p>{detail==="100" ? "Verifying update…" : detail+"%"}</p>
-      </div> : <button className="min-h-11 rounded-full bg-white/80 font-medium" onClick={()=>sheet.current?.close()}>{available?"Later":"Close"}</button>}
+      </div> : <button className="min-h-11 rounded-full bg-[var(--secondary)] font-medium" onClick={()=>sheet.current?.close()}>{available?"Later":"Close"}</button>}
     </div>
   </dialog>;
 }

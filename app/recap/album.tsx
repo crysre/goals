@@ -83,14 +83,14 @@ export default function Album({year, month}: {year:number; month:number}) {
     {failed && <p role="alert">Could not load achievements. Check browser storage and reload.</p>}
     {items?.length === 0 && <div className="mt-[24dvh]">
       <h2 className="text-xl font-semibold tracking-tight">What did you achieve?</h2>
-      <p className="mt-2 text-[#526057]">Tap + above to add your first photo.</p>
+      <p className="mt-2 text-[color:var(--muted)]">Tap + above to add your first photo.</p>
     </div>}
     <div className="mt-7 grid grid-cols-2 items-start gap-4">
       {items?.map(item => <button className="memory" key={item.id} onClick={()=>open(item)}>
         <span className="block aspect-square overflow-hidden rounded-2xl"><Photo blob={item.image}/></span>
         <span className="block px-1.5 pt-3 pb-2">
           <strong className="block text-[17px] leading-tight font-semibold tracking-tight">{item.title}</strong>
-          {item.description && <span className="mt-1 line-clamp-3 text-sm text-[#526057]">{item.description}</span>}
+          {item.description && <span className="mt-1 line-clamp-3 text-sm text-[color:var(--muted)]">{item.description}</span>}
         </span>
       </button>)}
     </div>
@@ -118,9 +118,9 @@ export default function Album({year, month}: {year:number; month:number}) {
         </label>
         <label>Title<input name="title" required defaultValue={editing?.title} placeholder="What did you achieve?"/></label>
         <label>Description (optional)<textarea name="description" rows={2} defaultValue={editing?.description} placeholder="Add a few details"/></label>
-        {error && <p role="alert" className="text-sm text-red-900">{error}</p>}
-        <button disabled={busy} className="h-12 rounded-full bg-[#385940] font-semibold text-white hover:bg-[#294631] disabled:opacity-60">{editing?"Save changes":"Save achievement"}</button>
-        {editing && <button type="button" disabled={busy} className="min-h-11 text-red-900 hover:underline"
+        {error && <p role="alert" className="text-sm text-[color:var(--danger)]">{error}</p>}
+        <button disabled={busy} className="h-12 rounded-full bg-[var(--primary)] font-semibold text-[color:var(--on-primary)] hover:bg-[var(--primary-hover)] disabled:opacity-60">{editing?"Save changes":"Save achievement"}</button>
+        {editing && <button type="button" disabled={busy} className="min-h-11 text-[color:var(--danger)] hover:underline"
           onClick={()=>{if(confirm("Delete this achievement and its photo?")) void persist({remove:editing.id})}}>Delete achievement</button>}
       </form>
     </dialog>

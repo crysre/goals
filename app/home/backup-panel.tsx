@@ -34,7 +34,7 @@ export default function Backup() {
         {pending ? <>
           <p>{pending.goals.length} goals · {pending.achievements.length} achievements</p>
           <p className="text-sm">Only missing items will be added. Existing items and edits stay as they are.</p>
-          <button disabled={busy} className="h-12 rounded-full bg-[#385940] font-semibold text-white hover:bg-[#294631]" onClick={()=>run(async()=>{
+          <button disabled={busy} className="h-12 rounded-full bg-[var(--primary)] font-semibold text-[color:var(--on-primary)] hover:bg-[var(--primary-hover)]" onClick={()=>run(async()=>{
             const count=await merge(pending);
             setPending(undefined);
             return count ? "Restored "+count+(count===1?" item.":" items.") : "Everything is already here.";
@@ -42,15 +42,15 @@ export default function Backup() {
           <button className="min-h-11" disabled={busy} onClick={()=>{setPending(undefined);setMessage("")}}>Cancel</button>
         </> : <>
           <p className="text-[15px]">Save all goals, achievements and photos in one .goals file. Keep it somewhere private. The file is not encrypted.</p>
-          <button disabled={busy} className="h-12 rounded-full bg-[#385940] font-semibold text-white hover:bg-[#294631]" onClick={()=>run(async()=>download(await pack()),"Could not save the backup. Check storage and try again.")}>Save backup</button>
-          <button disabled={busy} className="h-12 rounded-full bg-white/80 font-semibold hover:bg-white" onClick={()=>picker.current?.click()}>Restore from file</button>
+          <button disabled={busy} className="h-12 rounded-full bg-[var(--primary)] font-semibold text-[color:var(--on-primary)] hover:bg-[var(--primary-hover)]" onClick={()=>run(async()=>download(await pack()),"Could not save the backup. Check storage and try again.")}>Save backup</button>
+          <button disabled={busy} className="h-12 rounded-full bg-[var(--secondary)] font-semibold hover:bg-[var(--hover)]" onClick={()=>picker.current?.click()}>Restore from file</button>
           <input hidden type="file" ref={picker} accept="*/*" aria-label="Backup file" onChange={e=>{
             const file=e.target.files?.[0];
             e.target.value="";
             if(file) void run(async()=>{setPending(await unpack(file));return ""},"Invalid or damaged backup. No changes made.");
           }}/>
         </>}
-        {!pending && typeof window!=="undefined" && window.GoalsUpdater && <button disabled={busy} className="min-h-11 text-sm font-semibold text-[#324e3a] hover:underline" onClick={()=>{
+        {!pending && typeof window!=="undefined" && window.GoalsUpdater && <button disabled={busy} className="min-h-11 text-sm font-semibold text-[color:var(--link)] hover:underline" onClick={()=>{
           dialog.current?.close();
           window.dispatchEvent(new Event("check-updates"));
         }}>Check for updates · v{window.GoalsUpdater.version()}</button>}

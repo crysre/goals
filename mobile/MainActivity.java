@@ -1,6 +1,7 @@
 package com.crysre.goals;
 
 import android.app.Activity;
+import android.content.res.Configuration;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
@@ -20,7 +21,8 @@ public final class MainActivity extends Activity {
         android.widget.FrameLayout frame = new android.widget.FrameLayout(this);
         frame.addView(web);
         setContentView(frame);
-        web.setBackgroundColor(0xfffaf9f2);
+        applyTheme();
+        web.addJavascriptInterface(new DeviceTheme(), "DeviceTheme");
         if (android.os.Build.VERSION.SDK_INT >= 30) {
             getWindow().setDecorFitsSystemWindows(false);
             frame.setOnApplyWindowInsetsListener((v, insets) -> {
@@ -68,6 +70,33 @@ public final class MainActivity extends Activity {
         updater = new Updater(this,web);
         web.addJavascriptInterface(updater,"GoalsUpdater");
         web.loadUrl(ROOT);
+    }
+
+    private volatile boolean night;
+    public final class DeviceTheme {
+        @JavascriptInterface public boolean isDark() { return night; }
+    }
+
+    private void applyTheme() {
+        night = (getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK)
+            == Configuration.UI_MODE_NIGHT_YES;
+        android.util.TypedValue background = new android.util.TypedValue();
+        getTheme().resolveAttribute(android.R.attr.windowBackground, background, true);
+        int color = background.resourceId != 0 ? getColor(background.resourceId) : background.data;
+        web.setBackgroundColor(color);
+        getWindow().setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(color));
+        if (android.os.Build.VERSION.SDK_INT >= 30) {
+            int bars = android.view.WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS
+                | android.view.WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS;
+            android.view.WindowInsetsController controller = getWindow().getInsetsController();
+            if (controller != null) controller.setSystemBarsAppearance(night ? 0 : bars, bars);
+        }
+    }
+
+    @Override public void onConfigurationChanged(Configuration config) {
+        super.onConfigurationChanged(config);
+        applyTheme();
+        web.evaluateJavascript("window.dispatchEvent(new Event('device-theme'))", null);
     }
 
     private volatile Uri destination;
@@ -124,6 +153,8 @@ public final class MainActivity extends Activity {
         else super.onBackPressed();
     }
 }
+
+
 
 
 
