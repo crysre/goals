@@ -50,8 +50,13 @@ export default function Backup() {
             if(file) void run(async()=>{setPending(await unpack(file));return ""},"Invalid or damaged backup. No changes made.");
           }}/>
         </>}
+        {!pending && typeof window!=="undefined" && window.GoalsUpdater && <button disabled={busy} className="min-h-11 text-sm font-semibold text-[#324e3a] hover:underline" onClick={()=>{
+          dialog.current?.close();
+          window.dispatchEvent(new Event("check-updates"));
+        }}>Check for updates · v{window.GoalsUpdater.version()}</button>}
         {message && <p className="text-sm" role="status">{message}</p>}
       </div>
     </dialog>
   </>;
 }
+

@@ -1,6 +1,9 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.crysre.goals" android:versionCode="2" android:versionName="1.1">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.crysre.goals" android:versionCode="3" android:versionName="1.2">
   <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="36"/>
+  <uses-permission android:name="android.permission.INTERNET"/>
+  <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES"/>
   <application android:allowBackup="false" android:usesCleartextTraffic="false" android:icon="@drawable/goals" android:label="Goals" android:theme="@android:style/Theme.Material.Light.NoActionBar">
+    <provider android:name=".UpdateProvider" android:authorities="com.crysre.goals.update" android:exported="false" android:grantUriPermissions="true"/>
     <activity android:name=".MainActivity" android:exported="true" android:windowSoftInputMode="adjustResize" android:configChanges="orientation|screenSize|keyboardHidden|uiMode">
       <intent-filter>
         <action android:name="android.intent.action.MAIN"/>
@@ -9,4 +12,5 @@
     </activity>
   </application>
 </manifest>
+
 

@@ -1,3 +1,4 @@
+import Updates from "./updates";
 import {createRoot} from "react-dom/client";
 import {useLayoutEffect} from "react";
 import {usePathname} from "./router";
@@ -16,7 +17,8 @@ function App() {
       {match ? <Album key={path} year={Number(match[1])} month={Number(match[2])}/> :
         path === "/recap" ? <Recap/> : <Home/>}
     </main>
-    <Dock/>
+    <Dock/><Updates/>
   </>;
 }
 createRoot(document.getElementById("root")!).render(<App/>);
+

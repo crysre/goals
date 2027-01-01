@@ -11,6 +11,7 @@ import java.io.IOException;
 public final class MainActivity extends Activity {
     private static final String ROOT = "https://appassets.androidplatform.net/";
     private WebView web;
+    private Updater updater;
     private ValueCallback<Uri[]> pending;
 
     @Override public void onCreate(Bundle state) {
@@ -40,7 +41,7 @@ public final class MainActivity extends Activity {
             }
             @Override public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest req) {
                 String url = req.getUrl().toString();
-                if (!url.startsWith(ROOT)) return null;
+                if (!url.startsWith(ROOT)) return new WebResourceResponse("text/plain","UTF-8",null);
                 String file = url.substring(ROOT.length());
                 if (file.isEmpty()) file = "index.html";
                 String type = file.endsWith(".js") ? "application/javascript"
@@ -64,6 +65,8 @@ public final class MainActivity extends Activity {
             }
         });
         web.addJavascriptInterface(new BackupWriter(), "GoalsWriter");
+        updater = new Updater(this,web);
+        web.addJavascriptInterface(updater,"GoalsUpdater");
         web.loadUrl(ROOT);
     }
 
@@ -104,6 +107,7 @@ public final class MainActivity extends Activity {
 
     @Override protected void onActivityResult(int request,int result,Intent data) {
         super.onActivityResult(request,result,data);
+        if (request == 3) updater.permissionResult();
         if (request == 2) {
             destination = result == RESULT_OK && data != null ? data.getData() : null;
             web.evaluateJavascript("window.dispatchEvent(new CustomEvent('backup-target',{detail:" + (destination != null) + "}))", null);
@@ -120,5 +124,6 @@ public final class MainActivity extends Activity {
         else super.onBackPressed();
     }
 }
+
 
 

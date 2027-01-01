@@ -11,7 +11,7 @@ New-Item -ItemType Directory -Path "$stage/classes","$stage/dex" -Force | Out-Nu
 Invoke-BuildTool npm.cmd run android:assets
 Invoke-BuildTool "$tools/aapt2.exe" compile --dir mobile/res -o "$stage/res.zip"
 Invoke-BuildTool "$tools/aapt2.exe" link -I $platform --manifest mobile/AndroidManifest.xml -A dist -o "$stage/base.apk" "$stage/res.zip"
-Invoke-BuildTool javac --release 17 -classpath $platform -d "$stage/classes" mobile/MainActivity.java
+Invoke-BuildTool javac --release 17 -classpath $platform -d "$stage/classes" mobile/MainActivity.java mobile/Updater.java mobile/UpdateProvider.java
 Invoke-BuildTool jar cf "$stage/classes.jar" -C "$stage/classes" .
 Invoke-BuildTool java -cp "$tools/lib/d8.jar" com.android.tools.r8.D8 --lib $platform --min-api 26 --output "$stage/dex" "$stage/classes.jar"
 Invoke-BuildTool jar uf "$stage/base.apk" -C "$stage/dex" classes.dex
@@ -27,4 +27,5 @@ if (!(Test-Path $key)) {
 }
 Invoke-BuildTool java -jar "$tools/lib/apksigner.jar" sign --ks $key --ks-pass "file:$pass" --v4-signing-enabled false --out Goals.apk "$stage/aligned.apk"
 Invoke-BuildTool java -jar "$tools/lib/apksigner.jar" verify --verbose Goals.apk
+
 
