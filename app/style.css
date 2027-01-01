@@ -129,3 +129,9 @@ nav { z-index: 10; }
 html { scroll-padding-bottom: calc(158px + env(safe-area-inset-bottom)); }
 main { padding-bottom: calc(166px + env(safe-area-inset-bottom)); }
 
+.round {
+  display:grid;place-items:center;width:44px;height:44px;flex:none;
+  border-radius:50%;background:#ffffffc9;
+}
+.round:hover {background:white}
+

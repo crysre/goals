@@ -5,11 +5,6 @@
   padding-top:calc(env(safe-area-inset-top) + clamp(28px, 6dvh, 64px));
 }
 .album-header h1 {padding:0;font-size:clamp(24px,8vw,34px)}
-.round {
-  display:grid;place-items:center;width:44px;height:44px;flex:none;
-  border-radius:50%;background:#ffffffc9;
-}
-.round:hover {background:white}
 .memory {
   min-width:0;overflow-wrap:anywhere;text-align:left;
   padding:7px;background:#ffffffcd;border-radius:23px;
@@ -39,3 +34,4 @@
   .memory,.round {transition:transform 140ms ease-out}
   .memory:active,.round:active {transform:scale(.97)}
 }
+

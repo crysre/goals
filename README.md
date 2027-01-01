@@ -14,3 +14,7 @@ For Android on Windows, install PowerShell 7, a JDK (tested with 25), Android SD
 
 The first build generates a local signing key and password in .signing/. Back up this directory privately and never commit it. Keep the same key and increase the manifest version code for updates. A different key cannot update an existing installation.
 
+
+## Backup and restore (1.1)
+
+Open the circular arrow in the Goals header. Save backup writes a single unencrypted .goals file with all goals and every year's achievements and original stored photos. Store it privately outside app storage. Restore from file checks the metadata and photo checksums and shows counts before importing. Existing IDs are skipped, including edited items. If storage runs out, free space and retry. The two databases commit independently.

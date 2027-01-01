@@ -58,16 +58,56 @@ public final class MainActivity extends Activity {
                 if (pending != null) pending.onReceiveValue(null);
                 pending = result;
                 Intent picker = new Intent(Intent.ACTION_OPEN_DOCUMENT)
-                    .addCategory(Intent.CATEGORY_OPENABLE).setType("image/*");
+                    .addCategory(Intent.CATEGORY_OPENABLE).setType(java.util.Arrays.asList(params.getAcceptTypes()).contains("image/*") ? "image/*" : "*/*");
                 startActivityForResult(picker,1);
                 return true;
             }
         });
+        web.addJavascriptInterface(new BackupWriter(), "GoalsWriter");
         web.loadUrl(ROOT);
+    }
+
+    private volatile Uri destination;
+    private java.io.OutputStream output;
+
+    public final class BackupWriter {
+        @JavascriptInterface public void choose() {
+            runOnUiThread(() -> {
+                Intent save = new Intent(Intent.ACTION_CREATE_DOCUMENT)
+                    .addCategory(Intent.CATEGORY_OPENABLE).setType("application/octet-stream")
+                    .putExtra(Intent.EXTRA_TITLE, "Goals-" + java.time.LocalDate.now() + ".goals");
+                startActivityForResult(save, 2);
+            });
+        }
+        @JavascriptInterface public synchronized boolean write(String base64) {
+            try {
+                if (output == null) {
+                    if (destination == null) return false;
+                    output = getContentResolver().openOutputStream(destination, "wt");
+                    destination = null;
+                }
+                if (output == null) return false;
+                output.write(android.util.Base64.decode(base64, android.util.Base64.DEFAULT));
+                return true;
+            } catch (Exception e) { return false; }
+        }
+        @JavascriptInterface public synchronized boolean finish() {
+            destination = null;
+            try {
+                if (output == null) return false;
+                output.close();
+                return true;
+            } catch (IOException e) { return false; }
+            finally { output = null; }
+        }
     }
 
     @Override protected void onActivityResult(int request,int result,Intent data) {
         super.onActivityResult(request,result,data);
+        if (request == 2) {
+            destination = result == RESULT_OK && data != null ? data.getData() : null;
+            web.evaluateJavascript("window.dispatchEvent(new CustomEvent('backup-target',{detail:" + (destination != null) + "}))", null);
+        }
         if (request == 1 && pending != null) {
             Uri uri = result == RESULT_OK && data != null ? data.getData() : null;
             pending.onReceiveValue(uri != null && "content".equals(uri.getScheme()) ? new Uri[]{uri} : null);
@@ -80,4 +120,5 @@ public final class MainActivity extends Activity {
         else super.onBackPressed();
     }
 }
+
 
