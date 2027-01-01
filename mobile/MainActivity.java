@@ -75,21 +75,34 @@ public final class MainActivity extends Activity {
     private volatile boolean night;
     public final class DeviceTheme {
         @JavascriptInterface public boolean isDark() { return night; }
+        @JavascriptInterface public String choice() {
+            return getSharedPreferences("appearance",0).getString("choice","System");
+        }
+        @JavascriptInterface public void saveChoice(String value) {
+            if (!"System".equals(value) && !"Light".equals(value) && !"Dark".equals(value)) return;
+            getSharedPreferences("appearance",0).edit().putString("choice",value).apply();
+            runOnUiThread(MainActivity.this::applyTheme);
+        }
     }
 
     private void applyTheme() {
         night = (getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK)
             == Configuration.UI_MODE_NIGHT_YES;
+        String choice = new DeviceTheme().choice();
+        boolean dark = "System".equals(choice) ? night : "Dark".equals(choice);
+        Configuration override = new Configuration(getResources().getConfiguration());
+        override.uiMode = (override.uiMode & ~Configuration.UI_MODE_NIGHT_MASK)
+            | (dark ? Configuration.UI_MODE_NIGHT_YES : Configuration.UI_MODE_NIGHT_NO);
         android.util.TypedValue background = new android.util.TypedValue();
         getTheme().resolveAttribute(android.R.attr.windowBackground, background, true);
-        int color = background.resourceId != 0 ? getColor(background.resourceId) : background.data;
+        int color = background.resourceId != 0 ? createConfigurationContext(override).getColor(background.resourceId) : background.data;
         web.setBackgroundColor(color);
         getWindow().setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(color));
         if (android.os.Build.VERSION.SDK_INT >= 30) {
             int bars = android.view.WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS
                 | android.view.WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS;
             android.view.WindowInsetsController controller = getWindow().getInsetsController();
-            if (controller != null) controller.setSystemBarsAppearance(night ? 0 : bars, bars);
+            if (controller != null) controller.setSystemBarsAppearance(dark ? 0 : bars, bars);
         }
     }
 
@@ -153,6 +166,7 @@ public final class MainActivity extends Activity {
         else super.onBackPressed();
     }
 }
+
 
 
 

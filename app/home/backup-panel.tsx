@@ -16,7 +16,7 @@ export default function Backup() {
     finally {setBusy(false)}
   }
   return <>
-    <button aria-label="Backup and restore" className="round absolute right-0 bottom-1" onClick={()=>{
+    <button aria-label="Backup and restore" className="round absolute left-0 bottom-1" onClick={()=>{
       setMessage(""); setPending(undefined); dialog.current?.showModal();
     }}>
       <svg aria-hidden width="23" height="23" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" fill="none">
@@ -59,4 +59,5 @@ export default function Backup() {
     </dialog>
   </>;
 }
+
 
